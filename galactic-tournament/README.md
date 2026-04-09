@@ -1,6 +1,6 @@
-# 🎮 Galactic Tournament - Frontend
+# Galactic Tournament - Frontend
 
-## 📋 Descripcion del Sistema
+## Descripcion del Sistema
 
 Galactic Tournament Frontend es una aplicacion web desarrollada en **Angular** que proporciona una interfaz de usuario intuitiva y atractiva 
 para gestionar el sistema de combates entre especies espaciales. 
@@ -8,14 +8,14 @@ Permite registrar especies, realizar combates 1 vs 1, generar torneos aleatorios
 
 ### Caracteristicas Principales
 
-- ✅ **Gestion de Especies**: Registro y listado de especies con nombre, nivel de poder y habilidades
-- ✅ **Combates Manuales**: Selección de dos especies para combatir con reglas definidas
-- ✅ **Combates Aleatorios**: Generación automatica de combates aleatorios
-- ✅ **Ranking en Vivo**: Clasificacion actualizada de especies por victorias
-- ✅ **Interfaz Responsive**: Diseño adaptable a dispositivos moviles y desktop
-- ✅ **Feedback Visual**: Mensajes de exito/error y animaciones de carga
+- **Gestion de Especies**: Registro y listado de especies con nombre, nivel de poder y habilidades
+- **Combates Manuales**: Selección de dos especies para combatir con reglas definidas
+- **Combates Aleatorios**: Generación automatica de combates aleatorios
+- **Ranking en Vivo**: Clasificacion actualizada de especies por victorias
+- **Interfaz Responsive**: Diseño adaptable a dispositivos moviles y desktop
+- **Feedback Visual**: Mensajes de exito/error y animaciones de carga
 
-## 🚀 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 | Tecnología | Versión | Propósito |
 |------------|---------|------------|
@@ -24,7 +24,7 @@ Permite registrar especies, realizar combates 1 vs 1, generar torneos aleatorios
 | HTML5/CSS3 | -       | Estructura y estilos |
 | RxJS | 7.8+    | Programación reactiva |
 
-## 📦 Requisitos del Sistema
+## Requisitos del Sistema
 
 ### Requisitos Minimos
 
