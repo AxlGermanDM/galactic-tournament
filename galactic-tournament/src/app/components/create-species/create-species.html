@@ -1,0 +1,70 @@
+<p-card header="Registrar Nueva Especie" class="shadow-4 border-round-2xl">
+
+  <form [formGroup]="speciesForm" (ngSubmit)="create()" class="p-fluid">
+
+    <div class="grid formgrid">
+
+      <div class="col-12 md:col-6">
+        <div class="field">
+          <label for="name" class="font-semibold">Nombre</label>
+          <input id="name"
+                 type="text"
+                 pInputText
+                 formControlName="name"
+                 placeholder="Ej: Charizard"
+                 class="w-full" />
+
+          @if (speciesForm.get('name')?.invalid && speciesForm.get('name')?.touched) {
+            <small class="text-red-500">
+              El nombre es requerido
+            </small>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="field">
+          <label for="powerLevel" class="font-semibold">Nivel de Poder</label>
+          <p-input-number id="powerLevel"
+                          formControlName="powerLevel"
+                          mode="decimal"
+                          [min]="1"
+                          [max]="100"
+                          placeholder="1 - 100"
+                          class="w-full">
+          </p-input-number>
+          @if (speciesForm.get('powerLevel')?.invalid && speciesForm.get('powerLevel')?.touched) {
+            <small class="text-red-500">
+              El nivel de poder debe estar entre 1 y 100
+            </small>
+          }
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="field">
+          <label for="specialAbility" class="font-semibold">Habilidad Especial</label>
+          <input id="specialAbility"
+                 type="text"
+                 pInputText
+                 formControlName="specialAbility"
+                 placeholder="Ej: Llamarada"
+                 class="w-full" />
+        </div>
+      </div>
+
+      <div class="col-12 mt-3">
+        <p-button type="submit"
+                  label="Registrar"
+                  icon="pi pi-check"
+                  [disabled]="speciesForm.invalid"
+                  class="w-full p-button-lg">
+        </p-button>
+      </div>
+
+    </div>
+  </form>
+
+</p-card>
+
+<p-toast></p-toast>

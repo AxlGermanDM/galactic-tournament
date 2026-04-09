@@ -1,0 +1,54 @@
+<p-card header="Ranking" class="shadow-3 border-round-xl">
+
+  @if (loading) {
+    <div class="flex justify-content-center align-items-center py-5">
+      <p-progressSpinner></p-progressSpinner>
+    </div>
+  }
+
+  @if (!loading && ranking.length > 0) {
+
+    <p-table [value]="ranking" class="p-datatable-gridlines">
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Posicion</th>
+          <th>Nombre</th>
+          <th>Victorias</th>
+          <th>Nivel de Poder</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-species let-i="rowIndex">
+        <tr>
+
+          <td>
+            #{{ i + 1 }}
+          </td>
+
+          <td>
+            <span class="font-semibold">
+              {{ species.name }}
+            </span>
+          </td>
+
+          <td>
+            <p-tag [value]="species.victories"
+                   severity="warn">
+            </p-tag>
+          </td>
+
+          <td>
+            <p-progressBar [value]="species.powerLevel / 1"
+                           [showValue]="true">
+            </p-progressBar>
+          </td>
+
+        </tr>
+      </ng-template>
+
+    </p-table>
+
+  }
+
+</p-card>

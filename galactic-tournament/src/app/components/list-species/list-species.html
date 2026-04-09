@@ -1,0 +1,73 @@
+<p-card header="Lista de Especies" class="shadow-3 border-round-xl">
+
+  <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center gap-3 mb-4">
+
+    <p-button label="Actualizar"
+              icon="pi pi-refresh"
+              (onClick)="loadSpecies()">
+    </p-button>
+
+  </div>
+
+  <p-table #dt
+           [value]="species"
+           [loading]="loading"
+           [paginator]="true"
+           [rows]="10"
+           class="p-datatable-gridlines">
+
+    <ng-template pTemplate="caption">
+      <div class="flex justify-content-between align-items-center">
+        <span class="text-xl font-bold">Especies Registradas</span>
+        <span class="text-sm">Total: {{species.length}}</span>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Nivel de Poder</th>
+        <th>Habilidad Especial</th>
+        <th>Victorias</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-species>
+      <tr>
+        <td>{{species.id}}</td>
+
+        <td>
+          <span class="font-semibold">
+            {{species.name}}
+          </span>
+        </td>
+
+        <td>
+          <p-progressBar [value]="species.powerLevel / 1"
+                         [showValue]="true">
+          </p-progressBar>
+        </td>
+
+        <td>{{species.specialAbility}}</td>
+
+        <td>
+          <p-tag [value]="species.victories"
+                 [severity]="species.victories > 0 ? 'success' : 'secondary'">
+          </p-tag>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5" class="text-center py-4">
+          No hay especies registradas
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</p-card>
+

@@ -1,0 +1,7 @@
+services:
+  galactic-tournament:
+    image: axlgerman718/galactic-tournament-backend:1.0
+    container_name: galactic-tournament-backend
+    ports:
+      - "8080:8080"
+    restart: always

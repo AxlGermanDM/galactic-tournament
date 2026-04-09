@@ -1,0 +1,93 @@
+<p-card header="Combate 1 vs 1" class="shadow-3 border-round-xl">
+
+  <div class="grid">
+
+    <div class="col-12 md:col-5">
+      <div class="p-3 border-round-xl shadow-2">
+
+        <h3 class="text-red-500 mb-3">Combatiente 1</h3>
+
+        <p-select
+          [options]="species"
+          optionLabel="name"
+          optionValue="id"
+          [(ngModel)]="speciesIdOne"
+          (onChange)="onSpeciesOneChange()"
+          placeholder="Selecciona una especie"
+          class="w-full mb-3">
+        </p-select>
+
+        @if (speciesSelectOne) {
+          <div class="flex flex-column gap-2 text-sm">
+            <span><strong>Poder:</strong> {{ speciesSelectOne.powerLevel }}</span>
+            <span><strong>Habilidad:</strong> {{ speciesSelectOne.specialAbility }}</span>
+            <span><strong>Victorias:</strong> {{ speciesSelectOne.victories }}</span>
+          </div>
+        }
+
+      </div>
+    </div>
+
+    <div class="col-12 md:col-2 flex justify-content-center align-items-center">
+      <span class="text-3xl font-bold text-500">VS</span>
+    </div>
+
+    <div class="col-12 md:col-5">
+      <div class="p-3 border-round-xl shadow-2">
+
+        <h3 class="text-blue-500 mb-3">Combatiente 2</h3>
+
+        <p-select
+          [options]="species"
+          optionLabel="name"
+          optionValue="id"
+          [(ngModel)]="speciesIdTwo"
+          (onChange)="onSpeciesTwoChange()"
+          placeholder="Selecciona una especie"
+          class="w-full mb-3">
+        </p-select>
+
+        @if (speciesSelectTwo) {
+          <div class="flex flex-column gap-2 text-sm">
+            <span><strong>Poder:</strong> {{ speciesSelectTwo.powerLevel }}</span>
+            <span><strong>Habilidad:</strong> {{ speciesSelectTwo.specialAbility }}</span>
+            <span><strong>Victorias:</strong> {{ speciesSelectTwo.victories }}</span>
+          </div>
+        }
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="flex flex-column md:flex-row gap-3 mt-4">
+
+    <p-button
+      label="Iniciar Combate"
+      icon="pi pi-bolt"
+      (onClick)="start()"
+      [loading]="loading"
+      class="w-full">
+    </p-button>
+
+    <p-button
+      label="Nuevo Combate"
+      icon="pi pi-refresh"
+      severity="secondary"
+      (onClick)="clear()"
+      class="w-full">
+    </p-button>
+
+  </div>
+
+  @if (result != null)  {
+    <div class="mt-5 p-4 border-round-xl shadow-2 bg-green-50">
+      <div class="text-center mb-4">
+        <h3 class="mb-2">RESULTADO DEL COMBATE</h3>
+        <h2 class="mt-2">{{ result.winner.name }}</h2>
+        <p class="text-600">{{ result.reason }}</p>
+      </div>
+    </div>
+  }
+
+</p-card>

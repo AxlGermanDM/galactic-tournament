@@ -1,0 +1,145 @@
+<p-card header="Simulador de Torneos" class="shadow-3 border-round-xl">
+
+  <div class="grid">
+
+    <div class="col-12 md:col-6 mb-4">
+      <label class="block mb-2 font-semibold">
+        Numero de Combates
+      </label>
+
+      <p-input-number
+        [(ngModel)]="numberOfFights"
+        [min]="1"
+        [max]="100"
+        class="w-full">
+      </p-input-number>
+    </div>
+
+    <div class="col-12 md:col-6 mb-4 flex align-items-center">
+      <p-checkbox
+        [(ngModel)]="repetition"
+        binary="true">
+      </p-checkbox>
+
+      <label class="ml-2">
+        Permitir repeticion de especies
+      </label>
+    </div>
+
+  </div>
+
+  <p-button
+    label="Simular Torneo"
+    icon="pi pi-play"
+    (onClick)="generate()"
+    [loading]="loading"
+    class="w-full">
+  </p-button>
+
+  @if (loading) {
+    <div class="flex justify-content-center mt-4">
+      <p-progressSpinner></p-progressSpinner>
+    </div>
+  }
+
+  @if (result?.combats?.length > 0) {
+
+    <div class="mt-5">
+      <h4 class="mb-3">Historial de Combates</h4>
+
+      <p-table
+        [value]="result.combats"
+        [paginator]="true"
+        [rows]="5"
+        class="p-datatable-gridlines">
+
+        <ng-template pTemplate="header">
+          <tr>
+            <th>#</th>
+            <th>Combatiente 1</th>
+            <th>Combatiente 2</th>
+            <th>Ganador</th>
+            <th>Motivo</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-combat let-i="rowIndex">
+          <tr>
+
+            <td>#{{ i + 1 }}</td>
+
+            <td>
+            <span class="font-medium">
+              {{ combat.speciesOne?.name }}
+            </span>
+              <br>
+              <small class="text-500">
+                {{ combat.speciesOne?.powerLevel }}
+              </small>
+            </td>
+
+            <td>
+            <span class="font-medium">
+              {{ combat.speciesTwo?.name }}
+            </span>
+              <br>
+              <small class="text-500">
+                {{ combat.speciesTwo?.powerLevel }}
+              </small>
+            </td>
+
+            <td>
+            <span class="text-green-500 font-semibold">
+              {{ combat.winner?.name }}
+            </span>
+            </td>
+
+            <td>
+              <small class="text-600">
+                {{ combat.reason }}
+              </small>
+            </td>
+
+          </tr>
+        </ng-template>
+
+      </p-table>
+    </div>
+
+  }
+
+  @if (result != null) {
+
+    <div class="mt-5 text-center">
+      <h3>Total Combates: {{ result.totalFights }}</h3>
+    </div>
+
+    <div class="mt-4">
+      <h4>Ranking Final</h4>
+
+      <p-table [value]="result.ranking" class="p-datatable-gridlines">
+
+        <ng-template pTemplate="header">
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Victorias</th>
+            <th>Poder</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-item let-i="rowIndex">
+          <tr>
+            <td>#{{ i + 1 }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.victories }}</td>
+            <td>{{ item.powerLevel }}</td>
+          </tr>
+        </ng-template>
+
+      </p-table>
+    </div>
+
+  }
+
+</p-card>

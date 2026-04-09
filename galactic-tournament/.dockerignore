@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+README.md
+.vscode
+.idea
+tmp
+.env
+*.md
+.gitattributes
+.editorconfig
+.angular
+e2e
+src/assets
