@@ -8,12 +8,12 @@ ranking de victorias y modalidad de combates aleatorios.
 
 ### Caracteristicas Principales
 
-- ✅ **Gestion de Especies**: Registrar, listar y consultar especies con nombre, nivel de poder y habilidad especial
-- ✅ **Sistema de Combates**: Combates 1v1 con reglas definidas (gana el de mayor poder o desempate por orden alfabetico)
-- ✅ **Ranking Dinamico**: Clasificacion de especies ordenada por cantidad de victorias
-- ✅ **Torneos Aleatorios**: Generación de combates aleatorios entre especies
-- ✅ **Base de Datos H2**: Base de datos en memoria con persistencia y consola web integrada
-- ✅ **Documentación API**: Swagger/OpenAPI integrado para explorar los endpoints
+- **Gestion de Especies**: Registrar, listar y consultar especies con nombre, nivel de poder y habilidad especial
+- **Sistema de Combates**: Combates 1v1 con reglas definidas (gana el de mayor poder o desempate por orden alfabetico)
+- **Ranking Dinamico**: Clasificacion de especies ordenada por cantidad de victorias
+- **Torneos Aleatorios**: Generación de combates aleatorios entre especies
+- **Base de Datos H2**: Base de datos en memoria con persistencia y consola web integrada
+- **Documentación API**: Swagger/OpenAPI integrado para explorar los endpoints
 
 ## Tecnologias Utilizadas
 
